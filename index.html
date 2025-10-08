@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Сайт-визитка — Хумоюн</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========================
+       Цвета (темная тема)
+       --bg-grad-1: основной градиент (темно-фиолет/графит)
+       --card-1..8: цвета карточек (яркие на темном фоне)
+       Примеры кодов:
+       --bg-grad-1: #0f0f12, --bg-grad-2: #1a1226
+       --accent: #9a7cff
+       --card-1: #ff6b6b (красный/коралл)
+       --card-2: #7b61ff (фиолет)
+       --card-3: #32d583 (зеленый)
+       --card-4: #ffb86b (персик)
+       --card-5: #5bc0ff (голубой)
+       --card-6: #9e6b6b (бордо)
+       --card-7: #e06fbf (розовый)
+       --card-8: #3fc1c9 (бирюзовый)
+       ======================== */
+
+    :root{
+      --bg-grad-1: #0f0f12;
+      --bg-grad-2: #1a1226;
+      --accent: #9a7cff;    /* сиреневый акцент */
+      --muted: #b9b9c6;
+
+      --card-1: #ff6b6b;
+      --card-2: #7b61ff;
+      --card-3: #32d583;
+      --card-4: #ffb86b;
+      --card-5: #5bc0ff;
+      --card-6: #9e6b6b;
+      --card-7: #e06fbf;
+      --card-8: #3fc1c9;
+
+      --card-text: #fff;
+      --glass: rgba(255,255,255,0.03);
+      --glass-2: rgba(255,255,255,0.02);
+      --shadow: 0 18px 30px rgba(0,0,0,0.6);
+      --radius: 14px;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(154,124,255,0.07), transparent 10%),
+                  linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+      color:var(--card-text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px 18px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* container */
+    .wrap{
+      width:100%;
+      max-width:820px; /* desktop max */
+      display:flex;
+      justify-content:center;
+    }
+
+    .card{
+      width:100%;
+      max-width:520px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:22px;
+      box-shadow: var(--shadow);
+      padding:28px;
+      backdrop-filter: blur(6px) saturate(1.1);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Header */
+    header{
+      text-align:center;
+      margin-bottom:18px;
+    }
+    .title{
+      font-size:30px;
+      font-weight:800;
+      letter-spacing:-0.6px;
+      margin:0;
+      line-height:1.02;
+      text-shadow: 0 6px 22px rgba(0,0,0,0.6);
+    }
+    .subtitle{
+      margin-top:8px;
+      color:var(--muted);
+      font-weight:500;
+    }
+
+    /* Info blocks column */
+    .blocks{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      margin-top:16px;
+    }
+
+    .info{
+      padding:14px 16px;
+      border-radius:14px;
+      color:var(--card-text);
+      font-weight:600;
+      font-size:15px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    /* specific card colors */
+    .c-1{ background: linear-gradient(180deg, var(--card-1), color-mix(in srgb, var(--card-1) 80%, black 20%)); }
+    .c-2{ background: linear-gradient(180deg, var(--card-2), color-mix(in srgb, var(--card-2) 80%, black 20%)); }
+    .c-3{ background: linear-gradient(180deg, var(--card-3), color-mix(in srgb, var(--card-3) 80%, black 20%)); }
+    .c-4{ background: linear-gradient(180deg, var(--card-4), color-mix(in srgb, var(--card-4) 80%, black 20%)); }
+    .c-5{ background: linear-gradient(180deg, var(--card-5), color-mix(in srgb, var(--card-5) 80%, black 20%)); color:#051019; }.c-6{ background: linear-gradient(180deg, var(--card-6), color-mix(in srgb, var(--card-6) 80%, black 20%)); }
+    .c-7{ background: linear-gradient(180deg, var(--card-7), color-mix(in srgb, var(--card-7) 80%, black 20%)); }
+    .c-8{ background: linear-gradient(180deg, var(--card-8), color-mix(in srgb, var(--card-8) 80%, black 20%)); color:#051019; }
+
+    /* small caption / emojis */
+    .muted{
+      display:block;
+      color:var(--muted);
+      font-weight:500;
+      margin-top:6px;
+      font-size:13px;
+    }
+
+    /* Section title */
+    .section-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin:18px 0 8px 0;
+    }
+    .section-title h3{
+      margin:0;
+      font-size:16px;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    .divider{
+      height:1px;
+      flex:1;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+      border-radius:6px;
+    }
+
+    /* gallery / image cards (e.g., истребители) */
+    .gallery{
+      display:grid;
+      grid-template-columns: repeat(2,1fr);
+      gap:12px;
+      margin-top:12px;
+    }
+    .img-card{
+      background:var(--glass);
+      border-radius:12px;
+      padding:10px;
+      min-height:92px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      align-items:flex-start;
+      justify-content:flex-start;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.45);
+    }
+    .img-card img{
+      width:100%;
+      height:74px;
+      object-fit:cover;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.05));
+    }
+    .img-card .label{
+      font-weight:600;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* footer note */
+    .note{
+      margin-top:18px;
+      color:var(--muted);
+      font-size:13px;
+      text-align:center;
+    }
+
+    /* responsive tweaks */
+    @media (min-width:820px){
+      body{padding:40px}
+      .card{padding:34px}
+      .title{font-size:42px}
+      .info{font-size:16px}
+      .gallery{grid-template-columns: repeat(3,1fr)}
+    }
+
+    @media (max-width:420px){
+      .title{font-size:26px}
+      .card{padding:20px}
+      .img-card img{height:72px}
+    }
+
+    /* small interaction: hover (desktop) */
+    .info:hover{ transform: translateY(-4px); transition: all 180ms ease-out; }
+    .img-card:hover{ transform: translateY(-6px); transition: all 200ms ease-out; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="main-title">
+      <header>
+        <h1 id="main-title" class="title">Привет! Это мой сайт-визитка</h1>
+        <div class="subtitle">Ниже — немного обо мне 👇</div>
+      </header>
+
+      <div class="blocks" aria-live="polite">
+        <!-- карточки с информацией -->
+        <div class="info c-1">
+          Меня зовут <strong>Хумоюн</strong> и скоро мне исполнится 14 лет.
+          <span class="muted">Цвет карточки: <code>#ff6b6b</code></span>
+        </div>
+
+        <div class="info c-2">
+          Я родился <strong>19 сентября 2011 года</strong>.
+          <span class="muted">Цвет карточки: <code>#7b61ff</code></span>
+        </div>
+
+        <div class="info c-3">
+          Люблю изучать страны мира, историю и технологии.
+          <span class="muted">Цвет карточки: <code>#32d583</code></span>
+        </div>
+
+        <div class="info c-4">
+          Сейчас учусь в школе — делаю домашние и интересуюсь авиацией ✈️.
+          <span class="muted">Цвет карточки: <code>#ffb86b</code></span>
+        </div>
+
+        <div class="info c-5">
+          Я внимателен к деталям, люблю решать головоломки и читать научную фантастику.
+          <span class="muted">Цвет карточки: <code>#5bc0ff</code></span>
+        </div>
+
+        <div class="info c-6">
+          Люблю собирать деньги и старые коллекции.
+          <span class="muted">Цвет карточки: <code>#9e6b6b</code></span><div class="info c-7">
+          Я очень любознателен и интересуюсь каждой деталью.
+          <span class="muted">Цвет карточки: <code>#e06fbf</code></span>
+        </div>
+      </div>
+
+      <!-- секция: истребители -->
+      <section aria-labelledby="fighters">
+        <div class="section-title" style="margin-top:18px;">
+          <h3 id="fighters">Истребители — моя коллекция / любимые модели ✈️</h3>
+          <div class="divider" aria-hidden="true"></div>
+        </div>
+
+        <p class="muted" style="margin:6px 0 12px;">Добавь свои картинки и подписи — я оставил заглушки.</p>
+
+        <div class="gallery" role="list">
+          <!-- пример карточки: поменяй src на свой файл -->
+          <div class="img-card" role="listitem">
+            <img src="images/fighter-1.jpg" alt="Истребитель 1 — заглушка">
+            <div class="label">Су-30 / Миг-29 (поменяй подпись)</div>
+          </div>
+
+          <div class="img-card" role="listitem">
+            <img src="images/fighter-2.jpg" alt="Истребитель 2 — заглушка">
+            <div class="label">F-16 / F-35 (поменяй подпись)</div>
+          </div>
+
+          <div class="img-card" role="listitem">
+            <img src="images/fighter-3.jpg" alt="Истребитель 3 — заглушка">
+            <div class="label">Eurofighter Typhoon</div>
+          </div>
+
+          <div class="img-card" role="listitem">
+            <img src="images/fighter-4.jpg" alt="Истребитель 4 — заглушка">
+            <div class="label">JAS 39 Gripen</div>
+          </div>
+
+          <div class="img-card" role="listitem">
+            <img src="images/fighter-5.jpg" alt="Истребитель 5 — заглушка">
+            <div class="label">F/A-18 Super Hornet</div>
+          </div>
+
+          <div class="img-card" role="listitem">
+            <img src="images/fighter-6.jpg" alt="Истребитель 6 — заглушка">
+            <div class="label">MiG family / другие</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- дополнительно: блок с картинками (карта, аэропорт, космос, архитектура) -->
+      <section aria-labelledby="more">
+        <div class="section-title" style="margin-top:18px;">
+          <h3 id="more">Ещё — карта / аэропорт / космос / архитектура</h3>
+          <div class="divider" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery" style="margin-top:12px;">
+          <div class="img-card">
+            <img src="images/map.jpg" alt="Карта мира — заглушка">
+            <div class="label">Карта мира</div>
+          </div>
+
+          <div class="img-card">
+            <img src="images/airport.jpg" alt="Аэропорт — заглушка">
+            <div class="label">Аэропорт</div>
+          </div>
+
+          <div class="img-card">
+            <img src="images/space.jpg" alt="Космос — заглушка">
+            <div class="label">Космос</div>
+          </div>
+
+          <div class="img-card">
+            <img src="images/architecture.jpg" alt="Архитектура — заглушка">
+            <div class="label">Архитектура</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="note">
+        Готово — код тёмной визитки. Меняй тексты и картинки в папке <code>/images</code>.
+      </div>
+    </main>
+  </div>
+</body>
+</html>
+        </div>
